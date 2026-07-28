@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -39,7 +40,8 @@ jobs:
     - name: Install Buildozer and Cython
       run: |
         pip install --upgrade pip virtualenv
-        pip install "Cython<3.0.0" buildozer
+        pip install "setuptools<70.0.0" legacy-cgi
+        pip install "Cython<3.0.0" Cython==0.29.36 buildozer
 
     - name: Build with Buildozer
       env:
