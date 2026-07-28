@@ -38,8 +38,10 @@ jobs:
         pip install --upgrade pip
         pip install Cython==0.29.36 buildozer
 
-    - name: Build with Buildozer
+    - name: Accept Android SDK Licenses & Build
       run: |
+        mkdir -p ~/.android
+        echo "### License accepted by GitHub Actions" > ~/.android/repositories.cfg
         buildozer -v android debug
 
     - name: Upload APK artifact
@@ -47,4 +49,5 @@ jobs:
       with:
         name: package
         path: bin/*.apk
+
 
