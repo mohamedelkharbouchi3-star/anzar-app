@@ -6,7 +6,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
 
     steps:
     - name: Checkout code
@@ -31,12 +31,15 @@ jobs:
             libssl-dev \
             zlib1g-dev \
             openjdk-17-jdk \
-            unzip
+            unzip \
+            autoconf \
+            libtool \
+            pkg-config
 
     - name: Install Buildozer and Cython
       run: |
-        pip install --upgrade pip
-        pip install "Cython<3.0.0" Cython==0.29.36 buildozer
+        pip install --upgrade pip virtualenv
+        pip install "Cython<3.0.0" buildozer
 
     - name: Build with Buildozer
       env:
@@ -49,8 +52,6 @@ jobs:
       with:
         name: package
         path: bin/*.apk
-
-
 
 
 
